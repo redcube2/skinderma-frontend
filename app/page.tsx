@@ -1,4 +1,5 @@
 import Hero from "@/components/home/Hero";
+import { YearEndSaleBanner } from "@/components/home/YearEndSaleBanner";
 import MarqueeBanner from "@/components/home/MarqueeBanner";
 import { SadyHomepageSection } from "@/components/home/SadyHomepageSection";
 import { DiagnostikaPromoBanner } from "@/components/home/DiagnostikaPromoBanner";
@@ -39,6 +40,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <YearEndSaleBanner />
       <Hero dict={home.hero} locale={defaultLocale} />
       <SadyHomepageSection />
       <MarqueeBanner />
