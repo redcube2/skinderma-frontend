@@ -4,6 +4,8 @@ const WC_BASE = process.env.WC_BASE_URL!;
 const KEY = process.env.WC_CONSUMER_KEY!;
 const SECRET = process.env.WC_CONSUMER_SECRET!;
 
+export const PRODUCT_REVALIDATE_SECONDS = 300;
+
 const authHeader = () => ({
   Authorization: `Basic ${Buffer.from(`${KEY}:${SECRET}`).toString("base64")}`,
 });
@@ -14,7 +16,7 @@ type FetchOpts = {
 };
 
 async function wcFetch<T>(path: string, opts: FetchOpts = {}): Promise<T> {
-  const { revalidate = 3600, params } = opts;
+  const { revalidate = PRODUCT_REVALIDATE_SECONDS, params } = opts;
   const search = new URLSearchParams();
   if (params) {
     for (const [k, v] of Object.entries(params)) {
@@ -38,21 +40,21 @@ export async function getProducts(
   params: FetchOpts["params"] = {}
 ): Promise<WCProduct[]> {
   return wcFetch<WCProduct[]>("/products", {
-    revalidate: 3600,
+    revalidate: PRODUCT_REVALIDATE_SECONDS,
     params: { per_page: 24, status: "publish", ...params },
   });
 }
 
 export async function getFeaturedProducts(limit = 8): Promise<WCProduct[]> {
   return wcFetch<WCProduct[]>("/products", {
-    revalidate: 3600,
+    revalidate: PRODUCT_REVALIDATE_SECONDS,
     params: { featured: true, per_page: limit, status: "publish" },
   });
 }
 
 export async function getProduct(slug: string): Promise<WCProduct | null> {
   const list = await wcFetch<WCProduct[]>("/products", {
-    revalidate: 3600,
+    revalidate: PRODUCT_REVALIDATE_SECONDS,
     params: { slug, status: "publish" },
   });
   return list[0] ?? null;
@@ -63,7 +65,7 @@ export async function getProductsByCategory(
   params: FetchOpts["params"] = {}
 ): Promise<WCProduct[]> {
   return wcFetch<WCProduct[]>("/products", {
-    revalidate: 3600,
+    revalidate: PRODUCT_REVALIDATE_SECONDS,
     params: { category: categoryId, per_page: 24, status: "publish", ...params },
   });
 }
@@ -77,7 +79,7 @@ export async function getAllProductSlugs(): Promise<
     const batch = await wcFetch<Array<{ slug: string; date_modified?: string }>>(
       "/products",
       {
-        revalidate: 3600,
+        revalidate: PRODUCT_REVALIDATE_SECONDS,
         params: {
           per_page: perPage,
           page,
