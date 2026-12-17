@@ -74,6 +74,7 @@ const hu: Dictionary = {
   },
 
   banner: {
+    partnership: "Legyünk partnerek",
     contactLabel: "Kapcsolat:",
   },
 

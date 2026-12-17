@@ -39,6 +39,7 @@ export interface Dictionary {
   };
 
   banner: {
+    partnership: string;
     contactLabel: string;
   };
 
