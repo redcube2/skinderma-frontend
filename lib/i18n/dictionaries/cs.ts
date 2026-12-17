@@ -74,6 +74,7 @@ const cs: Dictionary = {
   },
 
   banner: {
+    partnership: "Spolupracujme",
     contactLabel: "Kontakt:",
   },
 

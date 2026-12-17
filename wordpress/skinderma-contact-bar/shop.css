@@ -1,0 +1,13 @@
+/* Keep the primary navigation divider, not Astra's second outer line. */
+body.theme-astra #masthead.site-header { border-bottom: 0; }
+body.theme-astra #masthead .ast-primary-header-bar {
+  margin-bottom: 0;
+  border-bottom: 1px solid #e8e6e1;
+}
+@media (min-width: 922px) {
+  body.theme-astra.ast-woo-shop-archive #primary,
+  body.theme-astra.ast-woo-shop-archive #secondary { margin-top: 32px; }
+  body.theme-astra.ast-woo-shop-archive #primary .ast-woocommerce-container {
+    padding-top: 0;
+  }
+}

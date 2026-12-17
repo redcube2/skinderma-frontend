@@ -73,6 +73,7 @@ const sk: Dictionary = {
   },
 
   banner: {
+    partnership: "Spolupracujme",
     contactLabel: "Kontakt:",
   },
 

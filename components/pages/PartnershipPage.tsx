@@ -108,7 +108,7 @@ export default function PartnershipPage({ locale }: { locale: Locale }) {
       </section>
 
       {/* CONTACT FORM */}
-      <section id="ziadost" className="container-page py-16 md:py-24">
+      <section id="ziadost" className="container-page scroll-mt-10 py-16 md:scroll-mt-0 md:py-24">
         <div className="mx-auto max-w-2xl">
           <p
             style={{ letterSpacing: "0.2em" }}

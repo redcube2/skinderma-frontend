@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Quicksand } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import "../wordpress/skinderma-contact-bar/contact.css";
 import Navbar from "@/components/nav/Navbar";
 import Footer from "@/components/footer/Footer";
 import {
   SITE_URL,
   defaultLocale,
+  localizedPath,
   localeHreflang,
   localeHtmlLang,
   localeOgLocale,
@@ -186,19 +188,13 @@ export default async function RootLayout({
               type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
             />
-            {/* Development banner */}
-            <div style={{
-              background: "#000", color: "#e2e2cf", textAlign: "center",
-              padding: "10px 20px", fontSize: 12, letterSpacing: "0.15em",
-              textTransform: "uppercase"
-            }}>
-              {dict.banner.contactLabel}{" "}
-              <a href="tel:+421905108641" style={{ color: "#fff", textDecoration: "underline" }}>
-                +421 905 108 641
-              </a>
-              {" · "}
-              <a href="mailto:info@skinderma.sk" style={{ color: "#fff", textDecoration: "underline" }}>
+            <div className="skd-contact">
+              <a href="tel:+421905108641">+421 905 108 641</a>
+              <a className="skd-contact__email" href="mailto:info@skinderma.sk">
                 info@skinderma.sk
+              </a>
+              <a className="skd-contact__partner" href={localizedPath(locale, "/partnerstvo") + "#ziadost"}>
+                {dict.banner.partnership} <span aria-hidden="true">→</span>
               </a>
             </div>
             <Navbar locale={locale} />
