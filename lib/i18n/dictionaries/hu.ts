@@ -64,7 +64,7 @@ const hu: Dictionary = {
         label: "Kémiai hámlasztók",
       },
       { href: "/product-category/kozmeticke-sety", label: "Kozmetikai szettek" },
-      { href: "/product-category/pletove-masky", label: "Arcmaszkok" },
+      { href: "/product-category/masky", label: "Arcmaszkok" },
       { href: "/product-category/exozomy", label: "Exoszómák" },
     ],
   },

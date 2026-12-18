@@ -150,6 +150,11 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/product-category/pletove-masky",
+        destination: "https://skinderma.sk/product-category/masky/",
+        statusCode: 301,
+      },
       ...ccTldRedirects("skinderma\\.cz", "cs"),
       ...ccTldRedirects("skinderma\\.hu", "hu"),
     ];
