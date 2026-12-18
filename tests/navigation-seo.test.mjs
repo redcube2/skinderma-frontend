@@ -7,7 +7,8 @@ import { getDictionary } from "../lib/i18n/dictionaries/index.ts";
 test("old mask link redirects permanently to the canonical Woo category", async () => {
   const rule = (await config.redirects()).find(r => r.source === "/product-category/pletove-masky" && !r.has);
   assert.equal(rule?.destination, "https://skinderma.sk/product-category/masky/");
-  assert.equal(rule.permanent, true);
+  assert.equal(rule.statusCode, 301);
+  assert.equal(rule.permanent, undefined);
 });
 
 for (const locale of locales) test(locale + ": professional menu keeps all categories and no dead parent", async () => {
