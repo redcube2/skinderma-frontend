@@ -64,7 +64,7 @@ const cs: Dictionary = {
         label: "Chemické peelingy",
       },
       { href: "/product-category/kozmeticke-sety", label: "Kosmetické sety" },
-      { href: "/product-category/pletove-masky", label: "Pleťové masky" },
+      { href: "/product-category/masky", label: "Pleťové masky" },
       { href: "/product-category/exozomy", label: "Exozomy" },
     ],
   },

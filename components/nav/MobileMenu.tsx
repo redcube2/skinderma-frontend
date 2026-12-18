@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import type { MenuItem } from "./Navbar";
+import type { MenuItem } from "@/lib/i18n/navigation";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -31,20 +31,24 @@ export default function MobileMenu({
 }: Props) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
   const menu = items;
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    const trigger = opener.current;
+    document.body.style.overflow = "hidden";
+    close.current?.focus();
+    return () => {
+      document.body.style.overflow = previous;
+      trigger?.focus();
+    };
   }, [open]);
 
   const drawer = open ? (
-    <div style={{ position: "fixed", inset: 0, zIndex: 99999 }}>
+    <div style={{ position: "fixed", inset: 0, zIndex: 99999 }} onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}>
       {/* Overlay */}
       <div
         style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.5)" }}
@@ -67,7 +71,7 @@ export default function MobileMenu({
               style={{ height: "38px", width: "auto" }}
             />
           </Link>
-          <button aria-label={closeLabel} onClick={() => setOpen(false)} style={{
+          <button ref={close} type="button" aria-label={closeLabel} onClick={() => setOpen(false)} style={{
             border: "none", background: "none", cursor: "pointer",
             padding: "8px", color: "#000000"
           }}>
@@ -79,70 +83,87 @@ export default function MobileMenu({
 
         {/* Nav items */}
         <nav style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-          {menu.map((item) => (
-            <div key={item.href}>
-              <div style={{ display: "flex", alignItems: "center" }}>
-                {item.external ? (
-                  <a
-                    href={item.href}
-                    onClick={() => !item.children && setOpen(false)}
-                    style={{
-                      flex: 1, padding: "12px 12px", borderRadius: "8px",
-                      fontSize: "15px", fontWeight: 600, color: "#000000",
-                      textDecoration: "none", display: "block"
-                    }}
-                  >
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link
-                    href={item.href}
-                    onClick={() => !item.children && setOpen(false)}
-                    style={{
-                      flex: 1, padding: "12px 12px", borderRadius: "8px",
-                      fontSize: "15px", fontWeight: 600, color: "#000000",
-                      textDecoration: "none", display: "block"
-                    }}
-                  >
-                    {item.label}
-                  </Link>
-                )}
-                {item.children && (
-                  <button
-                    onClick={() => setExpanded(expanded === item.href ? null : item.href)}
-                    style={{
-                      border: "none", background: "none", cursor: "pointer",
-                      padding: "8px", color: "#000000"
-                    }}
-                  >
-                    <svg
-                      width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"
-                      style={{ transform: expanded === item.href ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}
+          {menu.map((item) => {
+            const id = item.href ?? "professionals";
+            return (
+              <div key={id}>
+                <div style={{ display: "flex", alignItems: "center" }}>
+                  {item.href === null ? (
+                    <button
+                      type="button"
+                      aria-expanded={expanded === id}
+                      onClick={() => setExpanded(expanded === id ? null : id)}
+                      className="flex w-full items-center justify-between rounded-lg py-3 pl-3 pr-2 text-left text-[15px] font-semibold text-black"
                     >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
-                )}
-              </div>
-              {item.children && expanded === item.href && (
-                <div style={{ marginLeft: "12px", paddingLeft: "12px", borderLeft: "2px solid #e2e2cf" }}>
-                  {item.children.map((child) => (
+                      {item.label}
+                      <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor"
+                        strokeWidth={2} viewBox="0 0 24 24" className={expanded === id ? "rotate-180" : ""}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                  ) : item.external ? (
                     <a
-                      key={child.href}
-                      href={child.href}
-                      onClick={() => setOpen(false)}
+                      href={item.href}
+                      onClick={() => !item.children && setOpen(false)}
                       style={{
-                        display: "block", padding: "9px 12px", borderRadius: "6px",
-                        fontSize: "13px", color: "#646467", textDecoration: "none"
+                        flex: 1, padding: "12px 12px", borderRadius: "8px",
+                        fontSize: "15px", fontWeight: 600, color: "#000000",
+                        textDecoration: "none", display: "block"
                       }}
                     >
-                      {child.label}
+                      {item.label}
                     </a>
-                  ))}
+                  ) : (
+                    <Link
+                      href={item.href}
+                      onClick={() => !item.children && setOpen(false)}
+                      style={{
+                        flex: 1, padding: "12px 12px", borderRadius: "8px",
+                        fontSize: "15px", fontWeight: 600, color: "#000000",
+                        textDecoration: "none", display: "block"
+                      }}
+                    >
+                      {item.label}
+                    </Link>
+                  )}
+                  {item.href && item.children && (
+                    <button
+                      type="button" aria-label={item.label} aria-expanded={expanded === id}
+                      onClick={() => setExpanded(expanded === id ? null : id)}
+                      style={{
+                        border: "none", background: "none", cursor: "pointer",
+                        padding: "8px", color: "#000000"
+                      }}
+                    >
+                      <svg
+                        width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"
+                        style={{ transform: expanded === id ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                  )}
                 </div>
-              )}
-            </div>
-          ))}
+                {item.children && expanded === id && (
+                  <div style={{ marginLeft: "12px", paddingLeft: "12px", borderLeft: "2px solid #e2e2cf" }}>
+                    {item.children.map((child) => (
+                      <a
+                        key={child.href}
+                        href={child.href}
+                        onClick={() => setOpen(false)}
+                        style={{
+                          display: "block", padding: "9px 12px", borderRadius: "6px",
+                          fontSize: "13px", color: "#646467", textDecoration: "none"
+                        }}
+                      >
+                        {child.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </nav>
 
         <div style={{ marginTop: "24px", paddingTop: "20px", borderTop: "1px solid #e2e2cf" }}>
@@ -171,20 +192,22 @@ export default function MobileMenu({
     <>
       <button
         type="button"
+        ref={opener}
+        aria-expanded={open}
         aria-label={openLabel}
-        onClick={() => setOpen(true)}
+        onClick={() => { setExpanded(null); setOpen(true); }}
         style={{
-          display: "inline-flex", alignItems: "center", justifyContent: "center",
+          alignItems: "center", justifyContent: "center",
           padding: "8px", borderRadius: "6px", border: "1.5px solid #000000",
           background: "#f5f5f5", cursor: "pointer", color: "#000000"
         }}
-        className="xl:hidden"
+        className="inline-flex xl:hidden"
       >
         <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
-      {mounted && createPortal(drawer, document.body)}
+      {open && createPortal(drawer, document.body)}
     </>
   );
 }

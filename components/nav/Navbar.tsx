@@ -7,39 +7,8 @@ import { localizedPath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getRequestRoute } from "@/lib/i18n/request";
 import { switchableSegment } from "@/lib/i18n/routes";
-
-export type MenuItem = {
-  href: string;
-  label: string;
-  /** Commerce / apex link — rendered as a plain anchor, never locale-prefixed. */
-  external?: boolean;
-  children?: { href: string; label: string; external?: boolean }[];
-};
-
-export function buildMenu(locale: Locale): MenuItem[] {
-  const dict = getDictionary(locale);
-  const p = (segment: string) => localizedPath(locale, segment);
-
-  return [
-    { href: p("/"), label: dict.nav.home },
-    { href: "/obchod", label: dict.nav.shop, external: true },
-    {
-      href: "/product-category/starostlivost-o-plet",
-      label: dict.nav.skincare,
-      external: true,
-      children: dict.nav.skincareChildren.map((c) => ({ ...c, external: true })),
-    },
-    {
-      href: "/product-category/pre-profesionalov",
-      label: dict.nav.forPros,
-      external: true,
-      children: dict.nav.forProsChildren.map((c) => ({ ...c, external: true })),
-    },
-    { href: p("/o-nas"), label: dict.nav.about },
-    { href: p("/kontakt"), label: dict.nav.contact },
-    { href: p("/blog"), label: dict.nav.news },
-  ];
-}
+import { buildMenu } from "@/lib/i18n/navigation";
+import ProfessionalMenu from "./ProfessionalMenu";
 
 export default async function Navbar({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -82,6 +51,27 @@ export default async function Navbar({ locale }: { locale: Locale }) {
               </svg>
             ) : null;
 
+            const links = item.children && (
+              <div className="rounded-xl border border-[#e2e2cf] bg-white py-2 shadow-lg">
+                {item.children.map((child) => (
+                  <a
+                    key={child.href}
+                    href={child.href}
+                    className="block px-4 py-2 text-sm text-[#646467] transition-colors hover:bg-[#f5f5f5] hover:text-black"
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            );
+            if (item.href === null) {
+              return (
+                <ProfessionalMenu key="professionals" className={triggerClass} label={<>{item.label}{chevron}</>}>
+                  {links}
+                </ProfessionalMenu>
+              );
+            }
+
             return (
               <div key={item.href} className="group relative">
                 {item.external ? (
@@ -96,18 +86,8 @@ export default async function Navbar({ locale }: { locale: Locale }) {
                   </Link>
                 )}
                 {item.children && (
-                  <div className="invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
-                    <div className="rounded-xl border border-[#e2e2cf] bg-white py-2 shadow-lg">
-                      {item.children.map((child) => (
-                        <a
-                          key={child.href}
-                          href={child.href}
-                          className="block px-4 py-2 text-sm text-[#646467] transition-colors hover:bg-[#f5f5f5] hover:text-black"
-                        >
-                          {child.label}
-                        </a>
-                      ))}
-                    </div>
+                  <div className="invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    {links}
                   </div>
                 )}
               </div>
