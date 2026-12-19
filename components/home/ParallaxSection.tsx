@@ -71,7 +71,7 @@ export default function ParallaxSection({ dict }: { dict?: ParallaxDict }) {
             ))}
           </h2>
           <Link
-            href="/produkty"
+            href="https://skinderma.sk/obchod/"
             className="border-b border-white pb-1 text-[11px] uppercase tracking-[0.3em] text-white transition-opacity hover:opacity-70"
           >
             {cta}

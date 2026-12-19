@@ -151,6 +151,17 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // The Woo /produkt/ alias can resolve to a media attachment instead.
+        source: "/produkty/:slug",
+        destination: `${SHOP_SITE}/product/:slug/`,
+        statusCode: 301,
+      },
+      {
+        source: "/produkty",
+        destination: `${SHOP_SITE}/obchod/`,
+        statusCode: 301,
+      },
+      {
         source: "/product-category/pletove-masky",
         destination: "https://skinderma.sk/product-category/masky/",
         statusCode: 301,

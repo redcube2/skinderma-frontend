@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { WCProduct } from "@/types/woocommerce";
-import { formatPriceWithVat, formatPrice } from "@/lib/woocommerce";
+import { wooProductUrl, formatPriceWithVat, formatPrice } from "@/lib/woocommerce";
 import { AddToCartBtn } from "@/components/cart/AddToCartBtn";
 
 export default function ProductCard({ product }: { product: WCProduct }) {
@@ -11,7 +11,7 @@ export default function ProductCard({ product }: { product: WCProduct }) {
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-[#e2e2cf] bg-white shadow-sm transition-shadow hover:shadow-lg">
       <Link
-        href={`/produkty/${product.slug}`}
+        href={wooProductUrl(product.slug)}
         className="relative block aspect-square overflow-hidden bg-[#e2e2cf]"
       >
         {image ? (
@@ -42,7 +42,7 @@ export default function ProductCard({ product }: { product: WCProduct }) {
       </Link>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <Link href={`/produkty/${product.slug}`}>
+        <Link href={wooProductUrl(product.slug)}>
           <h3 className="line-clamp-2 text-base font-semibold text-black transition-colors group-hover:text-[#646467]">
             {product.name}
           </h3>

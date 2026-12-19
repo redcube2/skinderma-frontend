@@ -6,6 +6,10 @@ const SECRET = process.env.WC_CONSUMER_SECRET!;
 
 export const PRODUCT_REVALIDATE_SECONDS = 300;
 
+export function wooProductUrl(slug: string): string {
+  return `https://skinderma.sk/product/${slug}/`;
+}
+
 const authHeader = () => ({
   Authorization: `Basic ${Buffer.from(`${KEY}:${SECRET}`).toString("base64")}`,
 });

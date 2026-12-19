@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllProductSlugs, getCategories } from "@/lib/woocommerce";
+import { getCategories } from "@/lib/woocommerce";
 import { BLOG_REVALIDATE_SECONDS, getBlogCategories, getPosts } from "@/lib/wordpress";
 import { SITE_URL, localeHreflang, localizedUrl, locales } from "@/lib/i18n/config";
 import { ROUTE_SEGMENTS } from "@/lib/i18n/routes";
@@ -57,8 +57,7 @@ function localizedContentEntries(now: Date): MetadataRoute.Sitemap {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, categories, blogCategories, posts] = await Promise.all([
-    getAllProductSlugs().catch(() => []),
+  const [categories, blogCategories, posts] = await Promise.all([
     getCategories().catch(() => []),
     getBlogCategories().catch(() => []),
     getPosts({ per_page: 100, _fields: "slug,modified" }).catch(() => []),
@@ -66,13 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const now = new Date();
 
-  const productUrls: MetadataRoute.Sitemap = products.map((p) => ({
-    url: `${BASE}/produkty/${p.slug}`,
-    lastModified: p.date_modified ? new Date(p.date_modified) : now,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
+  // Product details and the shop live in the Woo product sitemap.
   const categoryUrls: MetadataRoute.Sitemap = categories
     .filter((c) => c.count > 0)
     .map((c) => ({
@@ -90,17 +83,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...localizedContentEntries(now),
-    {
-      url: `${BASE}/produkty`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
     // Právne stránky tu zámerne nie sú: /odstupenie, /reklamacia,
     // /vseobecne-obchodne-podmienky a /reklamacny-poriadok sú rewrite na WP
     // a kanonickú URL si nesie apex (skinderma.sk), ktorý ich má vo vlastnom
     // sitemape. Uvádzať ich aj tu = duplicitná URL s cudzím canonical.
-    ...productUrls,
     ...categoryUrls,
     ...postUrls,
     ...blogCategoryUrls,

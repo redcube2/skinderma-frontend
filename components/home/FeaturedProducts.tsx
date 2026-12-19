@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { WCProduct } from "@/types/woocommerce";
-import { formatPriceWithVat, formatPrice, stripHtml } from "@/lib/woocommerce";
-import { AddToCartBtn } from "@/components/cart/AddToCartBtn";
+import { wooProductUrl, formatPriceWithVat, formatPrice, stripHtml } from "@/lib/woocommerce";
 
 export default function FeaturedProducts({
   products,
@@ -24,7 +23,7 @@ export default function FeaturedProducts({
             </h2>
           </div>
           <Link
-            href="https://skinderma.sk/obchod"
+            href="https://skinderma.sk/obchod/"
             className="border-b border-black pb-1 text-[11px] uppercase tracking-[0.3em] text-black transition-opacity hover:opacity-60"
           >
             Všetky produkty
@@ -45,7 +44,7 @@ export default function FeaturedProducts({
                 className="group flex flex-col border border-[#e2e2cf] bg-white transition-shadow hover:shadow-xl"
               >
                 <Link
-                  href={`/produkty/${product.slug}`}
+                  href={wooProductUrl(product.slug)}
                   className="relative block aspect-square overflow-hidden bg-[#f5f5f0]"
                 >
                   {image ? (
@@ -80,7 +79,7 @@ export default function FeaturedProducts({
                       {category.name}
                     </p>
                   )}
-                  <Link href={`/produkty/${product.slug}`}>
+                  <Link href={wooProductUrl(product.slug)}>
                     <h3 className="line-clamp-2 text-base font-normal text-black transition-colors hover:text-[#646467]">
                       {product.name}
                     </h3>
@@ -115,7 +114,7 @@ export default function FeaturedProducts({
 
                   <div className="mt-2">
                     <a
-                      href="https://skinderma.sk/obchod"
+                      href="https://skinderma.sk/obchod/"
                       style={{ background:"#000",color:"#fff",border:"none",padding:"14px 32px",fontSize:11,letterSpacing:"0.25em",textTransform:"uppercase",fontWeight:600,fontFamily:"inherit",cursor:"pointer",display:"inline-block",textDecoration:"none" }}
                     >
                       Prejsť do obchodu
