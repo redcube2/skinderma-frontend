@@ -149,7 +149,7 @@ export default function SkiniaPromo({ dict }: { dict?: SkiniaDict }) {
               {d.ctaSkinia}
             </a>
             <Link
-              href="/produkty"
+              href="https://skinderma.sk/obchod/"
               style={{
                 border: "1px solid #646467",
                 color: "#fff",

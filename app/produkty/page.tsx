@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function ProductsPage() {
-  redirect("/obchod");
+  redirect("https://skinderma.sk/obchod/");
 }
