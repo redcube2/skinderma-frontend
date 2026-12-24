@@ -51,6 +51,7 @@ function render(){
   photo.src=p.image
  }
  photo.alt=p.name
+ photo.style.setProperty('--pack-scale',p.scale||1)
  $('.stage').classList.toggle('cream',current===0)
  $('#zoomLabel').innerHTML=icon('zoom')+ui[3]
  $('#category').textContent=category.toLocaleUpperCase(lang)+'　/　'+p.volume+' ml'
@@ -76,7 +77,7 @@ function list(query=''){
   if(!matches(p,browsing))return ''
   const terms=norm([p.sku,p.name,p.volume+'ml',formulas[i],items[i]].join(' '))
   if(!query.split(/\s+/).every(word=>terms.includes(norm(word))))return ''
-  return '<button data-id="'+i+'" aria-current="'+(i===current)+'"><img loading="lazy" alt="" src="'+p.image+'"><span>'+items[i][0]+' · '+p.volume+' ml<b>'+p.name+'</b></span>'+icon('right')+'</button>'
+  return '<button data-id="'+i+'" aria-current="'+(i===current)+'"><img style="--pack-scale:'+ (p.scale||1) +'" loading="lazy" alt="" src="'+p.image+'"><span>'+items[i][0]+' · '+p.volume+' ml<b>'+p.name+'</b></span>'+icon('right')+'</button>'
  }).join('')||'<p>'+ui[13]+'</p>'
 }
 function filterList(){
@@ -96,7 +97,7 @@ function openPanel(mode){
  }else if(mode==='info'){
   body.innerHTML='<small>'+items[current][0]+' · '+p.volume+' ml</small><h3>'+ui[9]+'</h3>'+items[current][4]+'<h3>'+ui[10]+'</h3>'+items[current][5]+'<p>'+checkLabel[lang]+'</p>'+(p.inci?'<details><summary>'+ui[11]+' (INCI)</summary><p>'+formulas[current]+'</p></details>':'')
  }else if(mode==='zoom'){
-  body.innerHTML='<div class="pan"><button id="large" class="'+(current===0?"cream":"")+'" aria-pressed="false"><img src="'+p.image+'" alt="'+p.name+'"></button></div>'
+  body.innerHTML='<div class="pan"><button id="large" class="'+(current===0?"cream":"")+'" aria-pressed="false"><img style="--pack-scale:'+ (p.scale||1) +'" src="'+p.image+'" alt="'+p.name+'"></button></div>'
   $('#large').onclick=e=>{
    const box=e.currentTarget,area=$('.pan'),r=box.getBoundingClientRect()
    const big=box.classList.toggle('big')

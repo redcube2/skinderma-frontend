@@ -23,7 +23,8 @@ const products = [
    "shield",
    "face"
   ],
-  "image": "katalog-v2/1590.jpg",
+  "image": "katalog-v2/1590-hd.webp",
+  "scale": 1.23,
   "inci": "Aqua (Water), Ethylhexyl Methoxycinnamate, C12-20 Acid PEG-8 Ester, Caprylic/Capric Acid Triglyceride, Niacinamide, Dimethicone, Propylene Glycol, Cetearyl Alcohol, Sodium Cetearyl Sulfate, Paraffinum Liquidum, Cetearyl Ethylhexanoate, Isopropyl Myristate, Persea Gratissima Oil, Glyceryl Stearate, DEA Cetyl Phosphate, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Hydrolyzed Glycosaminoglycans, Beta-Glucan, Cellulose, Polypropanediol-4, Acmella Oleracea Extract, Pentylene Glycol, Phenoxyethanol, Diazolidinyl Urea, Sodium Benzoate, Potassium Sorbate, Glycerin, Triethanolamine, Ethylhexylglycerin, Carbomer, Xanthan Gum, Fructose, Urea, Citric Acid, Sodium Hydroxide, Maltose, Sodium PCA, Sodium Chloride, Sodium Lactate, Trehalose, Allantoin, Glucose, Parfum, d-Limonene",
   "sk": [
    "Pleťový krém",
@@ -72,7 +73,8 @@ const products = [
    "skin",
    "layers"
   ],
-  "image": "katalog-v2/1623.png",
+  "image": "katalog-v2/1623-hd.webp",
+  "scale": 1.18,
   "inci": "Aqua (Water), Butyrospermum Parkii (Shea) Butter, Diethylhexyl Adipate, Dimethicone, Polyglyceryl-3 Methylglucose Distearate, Caprylic/Capric Triglyceride, Cetyl Alcohol, Dimethicone/Vinyl Dimethicone Crosspolymer, Glycerin, Potassium Cetyl Phosphate, Phenoxyethanol, Parfum (Fragrance), Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Hydrolyzed Manihot Esculenta Tuber Extract, Triethanolamine, Tocopheryl Acetate, Carbomer, Disodium EDTA, Ethylhexylglycerin, PEG-8, Niacinamide, Tocopherol, Calcium Pantothenate, Sodium Starch Octenylsuccinate, Maltodextrin, Sodium Ascorbyl Phosphate, Ascorbyl Palmitate, Pyridoxine HCl, Acetyl Octapeptide-3, Ascorbic Acid, Citric Acid, Dipeptide Diaminobutyroyl Benzylamide Diacetate, Hexapeptide-10, Acetyl Hexapeptide-49, Silica, Hexyl Cinnamal, Citronellol, Benzyl Salicylate, Limonene, Geraniol, Linalool, Alpha-Isomethyl Ionone",
   "sk": [
    "Pleťový krém",
@@ -121,7 +123,8 @@ const products = [
    "shine",
    "face"
   ],
-  "image": "katalog-v2/1640.jpg",
+  "image": "katalog-v2/1640-hd.webp",
+  "scale": 1.21,
   "inci": "Aqua (Water), C12-20 Acid PEG-8 Ester, Caprylic/Capric Acid Triglyceride, Niacinamide, Dimethicone, Propylene Glycol, Cetearyl Alcohol, Sodium Cetearyl Sulfate, Dicaprylyl Ether, Cetearyl Ethylhexanoate, Isopropyl Myristate, Glyceryl Stearate, DEA Cetyl Phosphate, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Hydrolyzed Glycosaminoglycans, Beta-Glucan, Cellulose, Polypropanediol-4, Acmella Oleracea Extract, Pentylene Glycol, Phenoxyethanol, Diazolidinyl Urea, Sodium Benzoate, Potassium Sorbate, Glycerin, Triethanolamine, Ethylhexylglycerin, Carbomer, Xanthan Gum, Fructose, Urea, Citric Acid, Sodium Hydroxide, Citrus Paradisi (Grapefruit) Fruit Extract, Citrullus Lanatus (Watermelon) Fruit Extract, Phospholipids, Galactomyces Extracellular Vesicles, Lactobacillus Extracellular Vesicles, Parfum, D-Limonene",
   "sk": [
    "Pleťový krém",
@@ -170,7 +173,7 @@ const products = [
    "skin",
    "drop"
   ],
-  "image": "katalog-v2/1661.jpg",
+  "image": "katalog-v2/1661-studio.webp",
   "inci": "Aqua (Water), C12-20 Acid PEG-8 Ester, Caprylic/Capric Acid Triglyceride, Niacinamide, Dimethicone, Propylene Glycol, Cetearyl Alcohol, Sodium Cetearyl Sulfate, Dicaprylyl Ether, Cetearyl Ethylhexanoate, Isopropyl Myristate, Glyceryl Stearate, DEA Cetyl Phosphate, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Hydrolyzed Glycosaminoglycans, Beta-Glucan, Cellulose, Polypropanediol-4, Acmella Oleracea Extract, Pentylene Glycol, Phenoxyethanol, Diazolidinyl Urea, Sodium Benzoate, Potassium Sorbate, Glycerin, Triethanolamine, Ethylhexylglycerin, Carbomer, Xanthan Gum, Fructose, Urea, Citric Acid, Sodium Hydroxide, Pyrus Malus Fruit Extract, Phospholipids, Galactomyces Extracellular Vesicles, Lactobacillus Extracellular Vesicles, Tranexamic Acid, Parfum, d-Limonene",
   "sk": [
    "Pleťový krém",
@@ -219,7 +222,8 @@ const products = [
    "skin",
    "face"
   ],
-  "image": "katalog-v2/2333.jpg",
+  "image": "katalog-v2/2333-hd.webp",
+  "scale": 1.06,
   "inci": "Aqua, Glycerin, Cyclopentasiloxane, Caprylic/Capric Triglyceride, C12-20 Acid PEG-8 Ester, Cetearyl Ethylhexanoate, Tribehenin PEG-20 Esters, Jojoba Esters, Propanediol, Stearyl Alcohol, Acacia Decurrens Flower Wax, Acetyl Hexapeptide-8, Acmella Oleracea Extract, Sodium DNA, Palmitoyl Tripeptide-1, Helianthus Annuus Seed Wax, Polyglycerin-3, Caprylyl Glycol, Butylene Glycol, Palmitoyl Tetrapeptide-7, Isopropyl Myristate, Carbomer, Tocopherol, Phenoxyethanol, Sodium Benzoate, Diazolidinyl Urea, Potassium Sorbate, Polysorbate 20, Potassium Cetyl Phosphate, Parfum, Linalyl Acetate, Benzyl Salicylate, Hexyl Cinnamal, Limonene, Tetramethyl Acetyloctahydronaphthalenes, Citrus Aurantium Peel Oil, Linalool, Geraniol, Terpineol, Citrus Limon Peel Oil, Hydroxycitronellal, Citronellol, Citrus Aurantium Flower Oil, Rose Ketones, Pinene, Eugenol, Vanillin, Ethylhexylglycerin",
   "sk": [
    "Pleťový krém",
@@ -269,6 +273,7 @@ const products = [
    "skin"
   ],
   "image": "katalog-v2/1586.png",
+  "scale": 1.24,
   "inci": "",
   "sk": [
    "Pleťový krém",
@@ -317,7 +322,8 @@ const products = [
    "shine",
    "drop"
   ],
-  "image": "katalog-v2/1587.png",
+  "image": "katalog-v2/1587-hd.webp",
+  "scale": 1.21,
   "inci": "",
   "sk": [
    "Pleťový krém",
@@ -366,7 +372,8 @@ const products = [
    "drop",
    "face"
   ],
-  "image": "katalog-v2/1588.jpg",
+  "image": "katalog-v2/1588-hd.webp",
+  "scale": 1.2,
   "inci": "Aqua, Dicaprylyl Carbonate, Cetearyl Ethylhexanoate, Isopropyl Myristate, Propanediol, Coco-Caprylate/Caprate, Propylene Glycol, Glycerin, Butylene Glycol, Cetyl Alcohol, Glyceryl Stearate Citrate, C10-18 Triglycerides, Arnica Montana Flower Extract, Cupressus Sempervirens Seed Extract, Polygonatum Fruit Extract, Camellia Sinensis Leaf Extract, Helianthus Annuus (Sunflower) Seed Oil, Ferulic Acid, Glycine Soja Oil, Alpha-Glucan Oligosaccharide, Ethyl Ferulate, Piperonyl Glucoside, Hydrogenated Lecithin, Rosmarinus Officinalis (Rosemary) Leaf Extract, Palmitic Acid, Maltodextrin, Tocopherol, Sorbitan Isostearate, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Xanthan Gum, Triethanolamine, Polysorbate 60, Caprylyl Glycol",
   "sk": [
    "Pleťový krém",
@@ -415,7 +422,8 @@ const products = [
    "skin",
    "shine"
   ],
-  "image": "katalog-v2/1589.png",
+  "image": "katalog-v2/1589-hd.webp",
+  "scale": 1.24,
   "inci": "Aqua, Dicaprylyl Ether, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Squalane, Polysorbate 60, Glycerin, Glycolic Acid, Allantoin, Phenoxyethanol, Ethylhexylglycerin, Glyceryl Linoleate, Glyceryl Linolenate, Isopropyl Myristate, Parfum, Linalool, Hexyl Cinnamal, Citronellol, Benzyl Salicylate, Geraniol",
   "sk": [
    "Pleťový krém",
@@ -464,7 +472,8 @@ const products = [
    "drop",
    "layers"
   ],
-  "image": "katalog-v2/1591.jpg",
+  "image": "katalog-v2/1591-hd.webp",
+  "scale": 1.27,
   "inci": "Aqua, Glycerin, Stearyl Alcohol, Steareth-2, Isopropyl Myristate, Decyl Oleate, Steareth-21, Propanediol, Acmella Oleracea Extract, Piruvic Acid, Sodium Lactate, Lactic Acid, Serine, Urea, Sorbitol, Sodium Chloride, Allantoin, Phenoxyethanol, Dimethicone, Sodium Hyaluronate, Butylene Glycol, Carbomer, Polysorbate 20, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Imidazolidinyl Urea, Parfum, Linalool, Hexyl Cinnamal, Citronellol, Benzyl Salicylate, Geraniol",
   "sk": [
    "Pleťový krém",
@@ -513,7 +522,8 @@ const products = [
    "skin",
    "face"
   ],
-  "image": "katalog-v2/1592.jpg",
+  "image": "katalog-v2/1592-hd.webp",
+  "scale": 1.23,
   "inci": "Aqua, Glycerin, Stearyl Alcohol, Steareth-2, Isopropyl Myristate, Ethylhexyl Methoxycinnamate, Decyl Oleate, Steareth-21, Lactate (and) Lactic Acid, Serine, Urea, Sorbitol, Sodium Chloride, Allantoin, Phenoxyethanol, Mimosa Tenuiflora Extract, Tocopheryl Acetate, Dimethicone, Glyceryl Linoleate, Glyceryl Linolenate, Imidazolidinyl Urea, Retinyl Palmitate, Parfum, Linalool, Hexyl Cinnamal, Citronellol, Benzyl Salicylate, Geraniol",
   "sk": [
    "Pleťový krém",
@@ -562,7 +572,8 @@ const products = [
    "skin",
    "shine"
   ],
-  "image": "katalog-v2/1593.png",
+  "image": "katalog-v2/1593-hd.webp",
+  "scale": 1.41,
   "inci": "Aqua, Caprylic/Capric Triglyceride, Isopropyl Myristate, Glyceryl Stearate SE, Cetearyl Alcohol, Aloe Barbadensis Leaf Juice, Glycerin, Hydrolyzed Soy Protein, Cetyl Alcohol, Rosa Canina Fruit Oil, Hydrolyzed Wheat Protein, Sodium Hyaluronate, Acetyl Hexapeptide-8, PVP, Tocopheryl Acetate, Gluconolactone, Methylsilanol Mannuronate, Glyceryl Caprylate, Mica, Gold, Allantoin, Calcium Gluconate, Bisabolol, Propanediol, Phenethyl Alcohol, Polyacrylamide, C13-14 Isoparaffin, Sodium Cetearyl Sulfate, Caprylyl Glycol, Dimethicone, Imidazolidinyl Urea, CI 77491, Ethyl Lauroyl Arginate HCl, Laureth-7, Parfum, Phenoxyethanol, Disodium EDTA, Sodium Benzoate, Potassium Sorbate, Caprylhydroxamic Acid, Ethylhexylglycerin, Linalool, Alpha-Isomethyl Ionone, Hydroxycitronellal, Benzyl Salicylate, Hexyl Cinnamal, CI 77891",
   "sk": [
    "Pleťový krém",
@@ -611,7 +622,8 @@ const products = [
    "shine",
    "face"
   ],
-  "image": "katalog-v2/1596.png",
+  "image": "katalog-v2/1596-hd.webp",
+  "scale": 1.23,
   "inci": "",
   "sk": [
    "Pleťový krém",
@@ -660,7 +672,8 @@ const products = [
    "drop",
    "skin"
   ],
-  "image": "katalog-v2/1598.jpg",
+  "image": "katalog-v2/1598-studio.webp",
+  "scale": 1.04,
   "inci": "",
   "sk": [
    "Pleťový krém",
@@ -709,7 +722,7 @@ const products = [
    "layers",
    "face"
   ],
-  "image": "katalog-v2/1594.png",
+  "image": "katalog-v2/1594-hd.webp",
   "inci": "Aqua, Hydrolyzed Sodium Hyaluronate, Citrus Aurantium Dulcis (Orange) Fruit Water, Glycerin, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Phenoxyethanol, Ethylhexylglycerin, Parfum",
   "original": 1
  },
@@ -723,7 +736,7 @@ const products = [
    "skin",
    "layers"
   ],
-  "image": "katalog-v2/1613.jpg",
+  "image": "katalog-v2/1613-hd.webp",
   "inci": "Aqua (Water), Glycerin, Hydroxyethylcellulose, Phenoxyethanol, Ethylhexylglycerin, Butylene Glycol, Carbomer, Polysorbate 20, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Acetyl Hexapeptide-8, Caprylyl Glycol, Palmitoyl Tripeptide-5, Sodium Hyaluronate, Alcohol, Acmella Oleracea Extract, Parfum, D-Limonene, Citric Acid",
   "sk": [
    "Pleťové sérum",
@@ -772,7 +785,7 @@ const products = [
    "shine",
    "face"
   ],
-  "image": "katalog-v2/1637.webp",
+  "image": "katalog-v2/1637-hd.webp",
   "inci": "",
   "sk": [
    "Pleťové sérum",
@@ -821,7 +834,7 @@ const products = [
    "skin",
    "drop"
   ],
-  "image": "katalog-v2/1657.webp",
+  "image": "katalog-v2/1657-hd.webp",
   "inci": "",
   "sk": [
    "Pleťové sérum",
@@ -870,7 +883,7 @@ const products = [
    "skin",
    "face"
   ],
-  "image": "katalog-v2/1665.webp",
+  "image": "katalog-v2/1665-studio.webp",
   "inci": "",
   "sk": [
    "Pleťové sérum",
@@ -919,7 +932,7 @@ const products = [
    "drop",
    "skin"
   ],
-  "image": "katalog-v2/1600.png",
+  "image": "katalog-v2/1600-hd.webp",
   "inci": "Aqua, Citrus Aurantium Dulcis (Orange) Fruit Water, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Hydrolyzed Glycosaminoglycans, Beta-Glucan, Cellulose, Polypropanediol-4, Acmella Oleracea Extract, Cyclodextrin, Sodium Ascorbyl Phosphate, Pentylene Glycol, Sodium Benzoate, Phenoxyethanol, Ethylhexylglycerin",
   "sk": [
    "Pleťové sérum",
@@ -1017,7 +1030,7 @@ const products = [
    "layers",
    "shine"
   ],
-  "image": "katalog-v2/2336.jpg",
+  "image": "katalog-v2/2336-hd.webp",
   "inci": "Aqua, Phenoxyethanol, Galactomyces Ferment Filtrate, Dimethylaminoethanol Tartrate, Sodium Hyaluronate, Nicotinamide Adenine Dinucleotide, Tranexamic Acid, 1,2-Hexanediol, Resveratrol, Butylene Glycol, Sodium Chloride, Ethylhexylglycerin.",
   "sk": [
    "Pleťové sérum",
@@ -1066,7 +1079,7 @@ const products = [
    "skin",
    "layers"
   ],
-  "image": "katalog-v2/1599.png",
+  "image": "katalog-v2/1599-hd.webp",
   "inci": "Aqua, Dicaprylyl Ether, Glycerin, Polyacrylamide, C13-14 Isoparaffin, Phenoxyethanol, Pseudoalteromonas Ferment Extract, Acetyl Hexapeptide-8, Sodium Hyaluronate, Palmitoyl Tripeptide-1, Caprylyl Glycol, Butylene Glycol, Glyceryl Caprylate, Palmitoyl Tetrapeptide-7, Propanediol, Carbomer, Xanthan Gum, Tocopherol, Polysorbate 20, Linalool, Parfum, Linalyl Acetate, Ethylhexylglycerin.",
   "sk": [
    "Očné okolie",
@@ -1115,7 +1128,8 @@ const products = [
    "shine",
    "skin"
   ],
-  "image": "katalog-v2/1664.png",
+  "image": "katalog-v2/1664-hd.webp",
+  "scale": 1.38,
   "inci": "",
   "sk": [
    "Očné okolie",
@@ -1164,7 +1178,7 @@ const products = [
    "sun",
    "drop"
   ],
-  "image": "katalog-v2/1643.png",
+  "image": "katalog-v2/1643-hd.webp",
   "inci": "",
   "original": 2
  },
@@ -1227,7 +1241,7 @@ const products = [
    "sun",
    "skin"
   ],
-  "image": "katalog-v2/1644.png",
+  "image": "katalog-v2/1644-hd.webp",
   "inci": "",
   "sk": [
    "Ochrana pred slnkom",
@@ -1276,7 +1290,7 @@ const products = [
    "sun",
    "layers"
   ],
-  "image": "katalog-v2/1646.png",
+  "image": "katalog-v2/1646-hd.webp",
   "inci": "",
   "sk": [
    "Ochrana pred slnkom",
@@ -1325,7 +1339,7 @@ const products = [
    "sun",
    "layers"
   ],
-  "image": "katalog-v2/1649.png",
+  "image": "katalog-v2/1649-hd.webp",
   "inci": "",
   "sk": [
    "Ochrana pred slnkom",
@@ -1374,7 +1388,7 @@ const products = [
    "sun",
    "shine"
   ],
-  "image": "katalog-v2/2340.png",
+  "image": "katalog-v2/2340-hd.webp",
   "inci": "Aqua, Octocrylene, Butyloctyl Salicylate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ethylhexyl Methoxycinnamate, Butyl Methoxydibenzoylmethane, Ethylhexyl Salicylate, Ethylhexyl Triazone, Isohexadecane, Isopropyl Myristate, Butylene Glycol, Polyacrylamide, C13-14 Isoparaffin, Laureth-7, Polysorbate 20, Linoleic Acid, Linolenic Acid, Magnesium Ascorbyl Phosphate, Phospholipids, Diazolidinyl Urea, Sodium Benzoate, Potassium Sorbate, Phenoxyethanol, Parfum, D-Limonene, Linalool, Citronellol, Citral, Geraniol",
   "sk": [
    "Ochrana pred slnkom",
@@ -1423,7 +1437,8 @@ const products = [
    "skin",
    "shine"
   ],
-  "image": "katalog-v2/1647.jpg",
+  "image": "katalog-v2/1647-hd.webp",
+  "scale": 1.06,
   "inci": "",
   "sk": [
    "Ochrana pred slnkom",
@@ -1472,7 +1487,8 @@ const products = [
    "layers",
    "drop"
   ],
-  "image": "katalog-v2/2575.png",
+  "image": "katalog-v2/2575-hd.webp",
+  "scale": 1.04,
   "inci": "",
   "sk": [
    "Telový krém",
@@ -1521,7 +1537,8 @@ const products = [
    "layers",
    "shine"
   ],
-  "image": "katalog-v2/1629.webp",
+  "image": "katalog-v2/1629-studio.webp",
+  "scale": 1.08,
   "inci": "",
   "sk": [
    "Telový krém",
@@ -1570,7 +1587,7 @@ const products = [
    "layers",
    "sun"
   ],
-  "image": "katalog-v2/1630.jpg",
+  "image": "katalog-v2/1630-studio.webp",
   "inci": "",
   "sk": [
    "Telový krém",
@@ -1619,7 +1636,7 @@ const products = [
    "skin",
    "drop"
   ],
-  "image": "katalog-v2/1658.webp",
+  "image": "katalog-v2/1658-hd.webp",
   "inci": "",
   "sk": [
    "Vlasové sérum",
