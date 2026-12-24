@@ -1046,7 +1046,7 @@ const products = [
   "hu": [
    "Arcszérum",
    "Érett, fáradt bőrre",
-   "A NAD+ és a Galactomyces fermentátum segít megőrizni a bőr feszességét és rugalmasságát. Az arcszérum ragyogóbbá és egyenletesebbé teszi a bőrt.",
+   "A NAD+ és a Galactomyces fermentátum segít megőrizni a bőr feszességét és rugalmasságát. Ragyogást ad a bőrnek, és segít egységesebbé tenni a bőrtónust.",
    [
     "Feszesség",
     "Rugalmasság",
