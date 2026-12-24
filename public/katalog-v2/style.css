@@ -122,3 +122,13 @@ h1.long{font-size:1.94em;text-wrap:balance}
  footer{padding-bottom:3vh}
  ul{margin:.8em 0 1.3em}
 }
+
+/* Normalize the clear space around each pack in all three views.
+   Keep the separately art-directed opening image at its original crop. */
+.stage:not(.cream) #photo,#large:not(.cream) img,#results [data-id]:not([data-id="0"]) img{
+ transform:scale(var(--pack-scale,1));
+ clip-path:inset(calc(50% - 50% / var(--pack-scale,1)));
+ filter:brightness(1.02);
+}
+.stage,#large{overflow:hidden}
+#large img{aspect-ratio:1;object-fit:contain}
