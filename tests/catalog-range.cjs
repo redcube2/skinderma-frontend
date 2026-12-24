@@ -11,6 +11,14 @@ const url=process.argv[2]||require('node:url').pathToFileURL(process.cwd()+'/pub
  p.on('pageerror',e=>errors.push(e.message))
  p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
  await p.goto(url)
+ const nad=await p.evaluate(()=>products.find(p=>p.sku==='SKD-3190624'))
+ assert.equal(nad.volume,30)
+ assert.equal(nad.inci,'Aqua, Phenoxyethanol, Galactomyces Ferment Filtrate, Dimethylaminoethanol Tartrate, Sodium Hyaluronate, Nicotinamide Adenine Dinucleotide, Tranexamic Acid, 1,2-Hexanediol, Resveratrol, Butylene Glycol, Sodium Chloride, Ethylhexylglycerin.')
+ for(const locale of ['sk','cs','hu']){
+  assert.match(nad[locale][4],/Galactomyces/)
+  assert.match(nad[locale][5],/6 (mesiacov|měsíců|hónap)/)
+  assert.doesNotMatch(nad[locale].join(' '),/PDRN|DNA|polynuk/i)
+ }
  const packs=await p.evaluate(()=>products.filter(p=>['SKD 1148','SKD 1029'].includes(p.sku)))
  assert.equal(packs.find(p=>p.sku==='SKD 1029').name,'Advanced Body Slim Cream')
  const sunage=packs.find(p=>p.sku==='SKD 1148')

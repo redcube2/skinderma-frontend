@@ -1013,47 +1013,47 @@ const products = [
   "name": "NAD+ Serum",
   "volume": 30,
   "icons": [
-   "face",
+   "skin",
    "layers",
-   "drop"
+   "shine"
   ],
   "image": "katalog-v2/2336.jpg",
-  "inci": "",
+  "inci": "Aqua, Phenoxyethanol, Galactomyces Ferment Filtrate, Dimethylaminoethanol Tartrate, Sodium Hyaluronate, Nicotinamide Adenine Dinucleotide, Tranexamic Acid, 1,2-Hexanediol, Resveratrol, Butylene Glycol, Sodium Chloride, Ethylhexylglycerin.",
   "sk": [
    "Pleťové sérum",
    "Pre zrelú a unavenú pleť",
-   "Pleťové sérum na starostlivosť o zrelú pleť alebo pleť, ktorá pôsobí unavene.",
+   "Sérum s NAD+ a fermentom Galactomyces podporuje pevnosť a pružnosť pleti. Dodáva jej jas a pomáha zjednotiť tón.",
    [
-    "Tvár",
-    "Sérum",
-    "Kvapkadlo"
+    "Pevnosť",
+    "Pružnosť",
+    "Jas"
    ],
-   "Zloženie nájdete na obale výrobku.",
-   "Riaďte sa návodom na obale."
+   "NAD+, filtrát fermentu Galactomyces, hyaluronát sodný, kyselina tranexámová a resveratrol.",
+   "Len na vonkajšie použitie. Zabráňte kontaktu s očami a sliznicami. Pri kontakte dôkladne opláchnite vodou. Neprehĺtajte. Uchovávajte mimo dosahu detí. Po otvorení spotrebujte do 6 mesiacov. Vyrobené v Španielsku."
   ],
   "cs": [
    "Pleťové sérum",
    "Pro zralou a unavenou pleť",
-   "Pleťové sérum pro péči o zralou pleť nebo o pleť, která působí unaveně.",
+   "Sérum s NAD+ a fermentem Galactomyces podporuje pevnost a pružnost pleti. Dodává jí jas a pomáhá sjednotit tón.",
    [
-    "Obličej",
-    "Sérum",
-    "Kapátko"
+    "Pevnost",
+    "Pružnost",
+    "Jas"
    ],
-   "Složení najdete na obalu výrobku.",
-   "Řiďte se návodem na obalu."
+   "NAD+, filtrát fermentu Galactomyces, hyaluronát sodný, kyselina tranexamová a resveratrol.",
+   "Pouze k zevnímu použití. Zamezte kontaktu s očima a sliznicemi. Při kontaktu důkladně opláchněte vodou. Nepolykejte. Uchovávejte mimo dosah dětí. Po otevření spotřebujte do 6 měsíců. Vyrobeno ve Španělsku."
   ],
   "hu": [
    "Arcszérum",
    "Érett, fáradt bőrre",
-   "Az arcszérum az érett vagy fáradtnak tűnő arcbőr ápolására szolgál.",
+   "A NAD+ és a Galactomyces fermentátum segít megőrizni a bőr feszességét és rugalmasságát. Az arcszérum ragyogóbbá és egyenletesebbé teszi a bőrt.",
    [
-    "Arc",
-    "Szérum",
-    "Cseppentő"
+    "Feszesség",
+    "Rugalmasság",
+    "Ragyogás"
    ],
-   "Az összetevőket a csomagoláson találja.",
-   "Kövesse a csomagoláson található útmutatót."
+   "NAD+, Galactomyces-fermentátum szűrlete, nátrium-hialuronát, tranexámsav és rezveratrol.",
+   "Kizárólag külső használatra. Ne kerüljön szembe vagy nyálkahártyára. Érintkezés esetén bő vízzel öblítse le. Ne nyelje le. Gyermekektől elzárva tartandó. Felbontás után 6 hónapon belül használja fel. Spanyolországban készült."
   ]
  },
  {
