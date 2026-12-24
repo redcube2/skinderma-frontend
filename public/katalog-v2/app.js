@@ -26,15 +26,47 @@ const paths={
  shield:'M12 2L4 5V11Q4 18 12 22Q20 18 20 11V5ZM8 12l3 3 5-6',
  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2V4M12 20V22M2 12H4M20 12H22M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5'
 }
+paths.lock='M5 10H19V21H5ZM8 10V7a4 4 0 0 1 8 0V10M12 14V17'
 paths.zoom=paths.search+'M6 10h8M10 6v8'
 const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[name]+'"/></svg>'
 const modal=$('dialog')
 const codes={sk:'SK',cs:'CZ',hu:'HU'}
-let lang='sk', current=0
+let lang='sk', current=0, professional=location.hash==='#pro'||document.body.hasAttribute('data-pro')
+const pairing=['SKD 1024','SKD 1130'].map(sku=>products.findIndex(p=>p.sku===sku))
+function selectCollection(pro){
+ professional=pro
+ render()
+ window.scrollTo(0,0)
+}
+$('#home').onclick=()=>selectCollection(false)
+$('#pro').onclick=()=>selectCollection(true)
+$('#routine').onclick=e=>{
+ const choice=e.target.closest('[data-home]')
+ if(!choice)return
+ current=Number(choice.dataset.index)
+ active='all'
+ selectCollection(false)
+}
+function renderCollection(){
+ const t=salon[lang]
+ document.body.classList.toggle('professional',professional)
+ $('#home').textContent=t.home
+ $('#home').setAttribute('aria-pressed',!professional)
+ $('#pro').setAttribute('aria-pressed',professional)
+ $('#info').hidden=$('#more').hidden=professional
+ $('#routine').hidden=$('#staff').hidden=!professional
+ if(!professional)return
+ $('#staff').innerHTML=icon('layers')+t.staff+icon('up')
+ $('#routine').innerHTML='<b>'+t.next+'</b>'+pairing.map((index,i)=>{
+  const p=products[index]
+  return '<button data-index="'+index+'" data-home="'+(i?'Cream':'Serum')+'"><img alt="" src="'+p.image+'"><span>'+t.labels[i]+'<small>'+p.volume+' ml</small></span>'+icon('right')+'</button>'
+ }).join('')
+}
 function render(){
  const {ui,items}=copy[lang]
- const p=products[current]
- const [category,audience,text,benefits]=items[current]
+ const p=professional?mask:products[current]
+ const [category,audience,text,benefits]=professional?salon[lang].card:items[current]
+ renderCollection()
  document.documentElement.lang=lang
  document.title=p.name+' · SKINDERMA'
  for(const [id,index,symbol] of [['menu',0,'menu'],['search',1,'search'],['previous',6,'left'],['next',7,'right'],['close',8,'close']]){
@@ -52,13 +84,13 @@ function render(){
  }
  photo.alt=p.name
  photo.style.setProperty('--pack-scale',p.scale||1)
- $('.stage').classList.toggle('cream',current===0)
+ $('.stage').classList.toggle('cream',!professional&&current===0)
  $('#zoomLabel').innerHTML=icon('zoom')+ui[3]
  $('#category').textContent=category.toLocaleUpperCase(lang)+'　/　'+p.volume+' ml'
  $('h1').textContent=p.name
  $('h1').classList.toggle('spf',p.name.length>=17)
  $('h1').classList.toggle('long',p.name.length>20)
- const single=products.filter(row=>matches(row,active)).length===1
+ const single=professional||products.filter(row=>matches(row,active)).length===1
  $('#previous').hidden=$('#next').hidden=single
  $('#for').textContent=audience
  $('#description').textContent=text
@@ -67,17 +99,23 @@ function render(){
  $('#more').innerHTML=ui[5]+icon('up')
 }
 function move(delta){
+ if(professional)return
  do{current=(current+delta+products.length)%products.length}while(!matches(products[current],active))
  render()
 }
 const norm=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')
 function list(query=''){
  const {ui,items}=copy[lang]
- $('#results').innerHTML=products.map((p,i)=>{
+ const words=query.split(/\s+/)
+ const t=salon[lang]
+ const match=norm([mask.sku,mask.name,mask.volume+'ml',t.card,t.format,'SKINDERMA PRO Argireline Matrixil'].join(' '))
+ const result=modal.className==='search'&&browsing==='all'&&words.every(word=>match.includes(norm(word)))?
+  '<button data-mask aria-current="'+professional+'"><img alt="" src="'+mask.image+'"><span>SKINDERMA PRO · '+mask.volume+' ml<b>'+mask.name+'</b></span>'+icon('right')+'</button>':''
+ $('#results').innerHTML=result+products.map((p,i)=>{
   if(!matches(p,browsing))return ''
   const terms=norm([p.sku,p.name,p.volume+'ml',formulas[i],items[i]].join(' '))
-  if(!query.split(/\s+/).every(word=>terms.includes(norm(word))))return ''
-  return '<button data-id="'+i+'" aria-current="'+(i===current)+'"><img style="--pack-scale:'+ (p.scale||1) +'" loading="lazy" alt="" src="'+p.image+'"><span>'+items[i][0]+' · '+p.volume+' ml<b>'+p.name+'</b></span>'+icon('right')+'</button>'
+  if(!words.every(word=>terms.includes(norm(word))))return ''
+  return '<button data-id="'+i+'" aria-current="'+(!professional&&i===current)+'"><img style="--pack-scale:'+ (p.scale||1) +'" loading="lazy" alt="" src="'+p.image+'"><span>'+items[i][0]+' · '+p.volume+' ml<b>'+p.name+'</b></span>'+icon('right')+'</button>'
  }).join('')||'<p>'+ui[13]+'</p>'
 }
 function filterList(){
@@ -86,18 +124,22 @@ function filterList(){
  list()
 }
 function openPanel(mode){
- browsing=mode==='search'?'all':active
+ browsing=mode==='search'||professional?'all':active
  const {ui,items}=copy[lang]
- const p=products[current]
+ const p=professional?mask:products[current]
  const body=$('#content')
  modal.className=mode
  $('#heading').textContent=({menu:ui[0],language:ui[2],search:ui[1],more:ui[5]})[mode]||p.name
  if(mode==='language'){
   body.innerHTML=Object.keys(codes).map(key=>'<button data-lang="'+key+'" lang="'+key+'" aria-current="'+(key===lang)+'">'+({sk:'Slovenčina',cs:'Čeština',hu:'Magyar'})[key]+icon('right')+'</button>').join('')
+ }else if(mode==='staff'){
+  const t=salon[lang]
+  $('#heading').textContent=t.staff
+  body.innerHTML='<small>'+mask.name+' · '+mask.sku+'</small><p>'+t.format+'</p><h3>'+t.actives+'</h3>Argireline · Matrixil<h3>'+icon('lock')+t.locked+'</h3><p>'+t.note+'</p>'
  }else if(mode==='info'){
   body.innerHTML='<small>'+items[current][0]+' · '+p.volume+' ml</small><h3>'+ui[9]+'</h3>'+items[current][4]+'<h3>'+ui[10]+'</h3>'+items[current][5]+'<p>'+checkLabel[lang]+'</p>'+(p.inci?'<details><summary>'+ui[11]+' (INCI)</summary><p>'+formulas[current]+'</p></details>':'')
  }else if(mode==='zoom'){
-  body.innerHTML='<div class="pan"><button id="large" class="'+(current===0?"cream":"")+'" aria-pressed="false"><img style="--pack-scale:'+ (p.scale||1) +'" src="'+p.image+'" alt="'+p.name+'"></button></div>'
+  body.innerHTML='<div class="pan"><button id="large" class="'+(!professional&&current===0?"cream":"")+'" aria-pressed="false"><img style="--pack-scale:'+ (p.scale||1) +'" src="'+p.image+'" alt="'+p.name+'"></button></div>'
   $('#large').onclick=e=>{
    const box=e.currentTarget,area=$('.pan'),r=box.getBoundingClientRect()
    const big=box.classList.toggle('big')
@@ -125,10 +167,11 @@ modal.onclick=e=>{
  const button=e.target.closest('button')
  if(button?.dataset.filter){browsing=button.dataset.filter;filterList();modal.scrollTop=0;return}
  if(button?.dataset.lang){lang=button.dataset.lang;modal.close();render()}
- else if(button?.hasAttribute('data-id')){active=browsing;current=Number(button.dataset.id);modal.close();render()}
+ else if(button?.hasAttribute('data-mask')){modal.close();selectCollection(true)}
+ else if(button?.hasAttribute('data-id')){professional=false;active=browsing;current=Number(button.dataset.id);modal.close();render()}
  else if(button?.id==='close'||(e.target===modal&&outsidePanel(e)))modal.close()
 }
-for(const mode of ['language','search','menu','info','zoom','more'])$('#'+mode).onclick=()=>openPanel(mode)
+for(const mode of ['staff','language','search','menu','info','zoom','more'])$('#'+mode).onclick=()=>openPanel(mode)
 $('#previous').onclick=()=>move(-1)
 $('#next').onclick=()=>move(1)
 document.onkeydown=e=>{
