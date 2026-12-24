@@ -1421,45 +1421,45 @@ const products = [
   "icons": [
    "shield",
    "skin",
-   "drop"
+   "shine"
   ],
   "image": "katalog-v2/1647.jpg",
   "inci": "",
   "sk": [
    "Ochrana pred slnkom",
    "Pre citlivú a reaktívnu pleť",
-   "Pomáha chrániť citlivú pokožku pred UV žiarením, upokojuje ju a hydratuje.",
+   "Krém s astaxantínom pomáha chrániť pleť pred UV žiarením a podporuje jej pevnosť.",
    [
     "UV ochrana",
-    "Upokojenie",
-    "Hydratácia"
+    "Pevnosť",
+    "Astaxantín"
    ],
-   "Antioxidanty. Presné zloženie nájdete na obale.",
-   "Naneste na tvár a telo podľa pokynov na obale."
+   "Astaxantín. Presné zloženie nájdete na obale.",
+   "Používajte podľa pokynov na obale."
   ],
   "cs": [
    "Ochrana před sluncem",
    "Pro citlivou a reaktivní pleť",
-   "Pomáhá chránit citlivou pokožku před UV zářením, zklidňuje ji a hydratuje.",
+   "Krém s astaxantinem pomáhá chránit pleť před UV zářením a podporuje její pevnost.",
    [
     "UV ochrana",
-    "Zklidnění",
-    "Hydratace"
+    "Pevnost",
+    "Astaxantin"
    ],
-   "Antioxidanty. Přesné složení najdete na obalu.",
-   "Naneste na obličej a tělo podle pokynů na obalu."
+   "Astaxantin. Přesné složení najdete na obalu.",
+   "Používejte podle pokynů na obalu."
   ],
   "hu": [
    "Fényvédelem",
    "Érzékeny, reaktív bőrre",
-   "Segít megvédeni az érzékeny bőrt az UV-sugárzástól, nyugtatja és hidratálja.",
+   "Az asztaxantint tartalmazó krém segít védeni a bőrt az UV-sugárzástól és támogatja feszességét.",
    [
     "UV-védelem",
-    "Nyugtatás",
-    "Hidratálás"
+    "Feszesség",
+    "Asztaxantin"
    ],
-   "Antioxidánsok. A pontos összetétel a csomagoláson található.",
-   "Vigye fel az arcra és a testre a csomagoláson található útmutató szerint."
+   "Asztaxantin. A pontos összetétel a csomagoláson található.",
+   "Használja a csomagoláson található útmutató szerint."
   ]
  },
  {
@@ -1514,7 +1514,7 @@ const products = [
  {
   "sku": "SKD 1029",
   "group": "body",
-  "name": "Advanced Body Slim Repair",
+  "name": "Advanced Body Slim Cream",
   "volume": 200,
   "icons": [
    "skin",

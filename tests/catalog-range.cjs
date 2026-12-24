@@ -11,6 +11,10 @@ const url=process.argv[2]||require('node:url').pathToFileURL(process.cwd()+'/pub
  p.on('pageerror',e=>errors.push(e.message))
  p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
  await p.goto(url)
+ const packs=await p.evaluate(()=>products.filter(p=>['SKD 1148','SKD 1029'].includes(p.sku)))
+ assert.equal(packs.find(p=>p.sku==='SKD 1029').name,'Advanced Body Slim Cream')
+ const sunage=packs.find(p=>p.sku==='SKD 1148')
+ for(const lang of ['sk','cs','hu']) assert.match(sunage[lang][4],/asz?tax/i)
  const tap=s=>p.locator(s).first().tap()
  const snap=async name=>{
    await p.locator('#photo').evaluate(el=>el.decode())
