@@ -10,6 +10,10 @@ import {
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.skinderma.sk";
 
+// Build the XML on request. The deployed static artifact stayed stale even
+// after tag invalidation; WordPress fetches retain their own five-minute TTL.
+export const dynamic = "force-dynamic";
+
 // Next.js statically extracts route segment config, so `revalidate` must be
 // a literal, not an import — the `typeof` annotation still ties it to
 // BLOG_REVALIDATE_SECONDS, so TypeScript fails the build if they ever drift.
@@ -59,8 +63,8 @@ function localizedContentEntries(now: Date): MetadataRoute.Sitemap {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [categories, blogCategories, posts] = await Promise.all([
     getCategories().catch(() => []),
-    getBlogCategories().catch(() => []),
-    getPosts({ per_page: 100, _fields: "slug,modified" }).catch(() => []),
+    getBlogCategories(),
+    getPosts({ per_page: 100, _fields: "slug,modified" }),
   ]);
 
   const now = new Date();
